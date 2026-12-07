@@ -32,7 +32,6 @@ class StartComparisonButton extends StatelessWidget {
                   borderRadius: BorderRadius.circular(14),
                 ),
                 textStyle: const TextStyle(
-                  fontFamily: 'IBM Plex Sans',
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
                 ),

@@ -60,7 +60,6 @@ class _PdfUploadAreaState extends State<PdfUploadArea> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontFamily: 'IBM Plex Sans',
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                     ),
@@ -125,7 +124,6 @@ class _PdfUploadAreaState extends State<PdfUploadArea> {
                   style: TextStyle(
                     color: blue,
                     fontWeight: FontWeight.w500,
-                    fontFamily: 'IBM Plex Sans',
                     fontSize: 16,
                   ),
                 ),
@@ -135,7 +133,6 @@ class _PdfUploadAreaState extends State<PdfUploadArea> {
                   style: TextStyle(
                     color: Color(0XFF5B646F),
                     fontWeight: FontWeight.w400,
-                    fontFamily: 'IBM Plex Sans',
                     fontSize: 12,
                   ),
                 ),

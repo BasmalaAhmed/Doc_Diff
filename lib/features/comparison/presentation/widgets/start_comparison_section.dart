@@ -26,7 +26,6 @@ class StartComparisonSection extends StatelessWidget {
               : 'Select both files to start comparing',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'IBM Plex Sans',
                 fontSize: 14,
                 color: Color(0XFF60646F)
               ),

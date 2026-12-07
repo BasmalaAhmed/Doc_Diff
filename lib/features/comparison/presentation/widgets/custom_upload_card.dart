@@ -44,7 +44,6 @@ class CustomUploadCard extends StatelessWidget {
                   badge,
                   style: TextStyle(
                     color: Color(0XFF003053),
-                    fontFamily: 'IBM Plex Sans',
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                   ),
@@ -55,7 +54,6 @@ class CustomUploadCard extends StatelessWidget {
               Text(
                 title,
                 style: TextStyle(
-                  fontFamily: 'IBM Plex Sans',
                   color: Color(0XFF101C28),
                   fontSize: 18,
                   fontWeight: FontWeight.w600,

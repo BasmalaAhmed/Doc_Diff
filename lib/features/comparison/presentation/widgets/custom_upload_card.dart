@@ -35,6 +35,7 @@ class CustomUploadCard extends StatelessWidget {
               Container(
                 width: 20,
                 height: 20,
+                alignment: Alignment.center,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30),
                   color: Color(0XFFE6F0F8),

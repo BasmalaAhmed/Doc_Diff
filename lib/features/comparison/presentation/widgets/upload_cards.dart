@@ -1,3 +1,4 @@
+import 'package:doc_diff_app/core/utils/breakpoints.dart';
 import 'package:doc_diff_app/features/comparison/presentation/widgets/custom_upload_card.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +29,7 @@ class UploadCards extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isMobile = constraints.maxWidth < 768;
+        final isMobile = constraints.maxWidth < Breakpoints.tablet;
 
         final cards = [
           CustomUploadCard(

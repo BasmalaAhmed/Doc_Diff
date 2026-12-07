@@ -1,3 +1,4 @@
+import 'package:doc_diff_app/core/utils/breakpoints.dart';
 import 'package:doc_diff_app/features/comparison/presentation/widgets/start_comparison_section.dart';
 import 'package:doc_diff_app/features/comparison/presentation/widgets/upload_cards.dart';
 import 'package:file_picker/file_picker.dart';
@@ -45,7 +46,7 @@ class _HomeBodyState extends State<HomeBody> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isMobile = constraints.maxWidth < 768;
+        final isMobile = constraints.maxWidth < Breakpoints.tablet;
         return Padding(
           padding: EdgeInsets.symmetric(vertical: 32),
           child: Column(

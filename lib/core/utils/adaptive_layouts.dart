@@ -1,3 +1,4 @@
+import 'package:doc_diff_app/core/utils/breakpoints.dart';
 import 'package:flutter/material.dart';
 
 class AdaptiveLayout extends StatelessWidget {
@@ -14,10 +15,10 @@ class AdaptiveLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constrains) {
-        if (constrains.maxWidth < 640) {
+        if (constrains.maxWidth < Breakpoints.mobile) {
           return mobileLayout(context);
         }
-        else if (constrains.maxWidth < 768) {
+        else if (constrains.maxWidth < Breakpoints.tablet) {
           return tabletLayout(context);
         }
         else {

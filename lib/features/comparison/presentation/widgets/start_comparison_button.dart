@@ -1,3 +1,4 @@
+import 'package:doc_diff_app/core/utils/breakpoints.dart';
 import 'package:flutter/material.dart';
 
 class StartComparisonButton extends StatelessWidget {
@@ -15,7 +16,7 @@ class StartComparisonButton extends StatelessWidget {
     return Center(
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final isMobile = constraints.maxWidth < 640;
+          final isMobile = constraints.maxWidth < Breakpoints.mobile;
           final buttonWidth = isMobile ? constraints.maxWidth : 300.0;
           return SizedBox(
             width: buttonWidth,

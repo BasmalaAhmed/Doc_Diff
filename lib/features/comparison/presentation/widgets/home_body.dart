@@ -16,31 +16,51 @@ class _HomeBodyState extends State<HomeBody> {
   PlatformFile? originalFile;
   PlatformFile? updatedFile;
 
+  bool _isSameFile(PlatformFile a, int aSize, PlatformFile b) {
+    final bSize = b.lengthSync();
+    return a.name == b.name && bSize != null && aSize == bSize;
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
   Future<void> pickPdf({required bool isOriginal}) async {
-    final file = await FilePicker.pickFile(
-      type: FileType.custom,
-      allowedExtensions: const ['pdf'],
-    );
-
-    if (!mounted || file == null) return;
-
-    final sizeInBytes = file.lengthSync() ?? await file.length();
-    if (sizeInBytes == null) return;
-
-    if (sizeInBytes > 50 * 1024 * 1024) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('The file size must not exceed 50 MB.')),
+    try {
+      final file = await FilePicker.pickFile(
+        type: FileType.custom,
+        allowedExtensions: const ['pdf'],
       );
-      return;
-    }
 
-    setState(() {
-      if (isOriginal) {
-        originalFile = file;
-      } else {
-        updatedFile = file;
+      if (!mounted || file == null) return;
+
+      final sizeInBytes = file.lengthSync() ?? await file.length();
+      if (!mounted || sizeInBytes == null) return;
+
+      if (sizeInBytes > 50 * 1024 * 1024) {
+        _showMessage('The file size must not exceed 50 MB.');
+        return;
       }
-    });
+
+      final otherFile = isOriginal ? updatedFile : originalFile;
+      if (otherFile != null && _isSameFile(file, sizeInBytes, otherFile)) {
+        _showMessage('This file is already selected in the other slot.');
+        return;
+      }
+
+      setState(() {
+        if (isOriginal) {
+          originalFile = file;
+        } else {
+          updatedFile = file;
+        }
+      });
+    } catch (_) {
+      if (!mounted) return;
+      _showMessage('Could not open the file. Please try again.');
+    }
   }
 
   @override
@@ -67,7 +87,7 @@ class _HomeBodyState extends State<HomeBody> {
                 'Choose the original and updated versions to see the differences on every page.',
                 style: TextStyle(
                   fontSize: isMobile ? 14 : 16,
-                  color: AppColors.textSecondary ,
+                  color: AppColors.textSecondary,
                   fontWeight: FontWeight.w400,
                 ),
                 textAlign: TextAlign.center,

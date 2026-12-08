@@ -1,3 +1,4 @@
+import 'package:doc_diff_app/core/utils/app_colors.dart';
 import 'package:doc_diff_app/core/utils/breakpoints.dart';
 import 'package:doc_diff_app/features/comparison/presentation/widgets/start_comparison_section.dart';
 import 'package:doc_diff_app/features/comparison/presentation/widgets/upload_cards.dart';
@@ -56,7 +57,7 @@ class _HomeBodyState extends State<HomeBody> {
                 'Compare two PDFs visually',
                 style: TextStyle(
                   fontSize: isMobile ? 24 : 36,
-                  color: Color(0XFF101C28),
+                  color: AppColors.textPrimary,
                   fontWeight: FontWeight.w700,
                 ),
                 textAlign: TextAlign.center,
@@ -66,7 +67,7 @@ class _HomeBodyState extends State<HomeBody> {
                 'Choose the original and updated versions to see the differences on every page.',
                 style: TextStyle(
                   fontSize: isMobile ? 14 : 16,
-                  color: Color(0XFF5B646F),
+                  color: AppColors.textSecondary ,
                   fontWeight: FontWeight.w400,
                 ),
                 textAlign: TextAlign.center,

@@ -1,3 +1,4 @@
+import 'package:doc_diff_app/core/utils/app_colors.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -23,15 +24,13 @@ class _PdfUploadAreaState extends State<PdfUploadArea> {
   bool isHovered = false;
   @override
   Widget build(BuildContext context) {
-    const blue = Color(0XFF0062A1);
-
     if (widget.fileName != null) {
       return Container(
         height: 96,
         padding: const EdgeInsets.symmetric(horizontal: 20),
         decoration: BoxDecoration(
-          color: const Color(0XFFF6F8F9),
-          border: Border.all(color: const Color(0XFFDDE2E6)),
+          color: AppColors.fileCardBackground,
+          border: Border.all(color: AppColors.border),
           borderRadius: BorderRadius.circular(22),
         ),
         child: Row(
@@ -40,12 +39,12 @@ class _PdfUploadAreaState extends State<PdfUploadArea> {
               width: 56,
               height: 56,
               decoration: BoxDecoration(
-                color: const Color(0XFFFFE5E1),
+                color: AppColors.pdfIconBackground,
                 borderRadius: BorderRadius.circular(18),
               ),
               child: const Icon(
                 Icons.picture_as_pdf_outlined,
-                color: Color(0XFFC92F33),
+                color: AppColors.pdfIcon,
                 size: 28,
               ),
             ),
@@ -67,7 +66,7 @@ class _PdfUploadAreaState extends State<PdfUploadArea> {
                   Text(
                     widget.fileSize ?? '',
                     style: const TextStyle(
-                      color: Color(0XFF5B646F),
+                      color: AppColors.textSecondary,
                       fontSize: 14,
                     ),
                   ),
@@ -97,7 +96,7 @@ class _PdfUploadAreaState extends State<PdfUploadArea> {
         cursor: SystemMouseCursors.click,
         child: DottedBorder(
           options: RoundedRectDottedBorderOptions(
-            color: isHovered ? blue : const Color(0XFFDDE2E6),
+            color: isHovered ? AppColors.primary : AppColors.border,
             strokeWidth: isHovered ? 2 : 1.5,
             dashPattern: [3, 3],
             radius: const Radius.circular(9),
@@ -106,7 +105,7 @@ class _PdfUploadAreaState extends State<PdfUploadArea> {
             duration: const Duration(milliseconds: 150),
             width: double.infinity,
             height: 222,
-            color: isHovered ? const Color(0xFFEDF6FD) : Colors.white,
+            color: isHovered ? AppColors.primaryHover : Colors.white,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -114,15 +113,19 @@ class _PdfUploadAreaState extends State<PdfUploadArea> {
                   padding: EdgeInsets.all(16),
                   decoration: ShapeDecoration(
                     shape: CircleBorder(),
-                    color: Color(0XFFDBEEFF),
+                    color: AppColors.primaryLight,
                   ),
-                  child: FaIcon(FontAwesomeIcons.upload, color: blue, size: 20),
+                  child: FaIcon(
+                    FontAwesomeIcons.upload,
+                    color: AppColors.primary,
+                    size: 20,
+                  ),
                 ),
                 SizedBox(height: 12),
                 Text(
                   'Choose PDF file',
                   style: TextStyle(
-                    color: blue,
+                    color: AppColors.primary,
                     fontWeight: FontWeight.w500,
                     fontSize: 16,
                   ),
@@ -131,7 +134,7 @@ class _PdfUploadAreaState extends State<PdfUploadArea> {
                 Text(
                   'PDF only · Up to 50 MB',
                   style: TextStyle(
-                    color: Color(0XFF5B646F),
+                    color: AppColors.textSecondary,
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
                   ),

@@ -1,3 +1,4 @@
+import 'package:doc_diff_app/core/utils/app_colors.dart';
 import 'package:doc_diff_app/core/utils/breakpoints.dart';
 import 'package:flutter/material.dart';
 
@@ -24,8 +25,8 @@ class StartComparisonButton extends StatelessWidget {
             child: FilledButton(
               onPressed: canCompare ? onStart : null,
               style: FilledButton.styleFrom(
-                backgroundColor: const Color(0XFF0062A1),
-                disabledBackgroundColor: const Color(0XFF7AACCD),
+                backgroundColor: AppColors.primary,
+                disabledBackgroundColor: AppColors.primaryDisabled,
                 foregroundColor: Colors.white,
                 disabledForegroundColor: Colors.white,
                 shape: RoundedRectangleBorder(

@@ -1,3 +1,4 @@
+import 'package:doc_diff_app/core/utils/app_colors.dart';
 import 'package:doc_diff_app/features/comparison/presentation/widgets/home_body.dart';
 import 'package:doc_diff_app/features/comparison/presentation/widgets/home_header.dart';
 import 'package:flutter/material.dart';
@@ -8,7 +9,7 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0XFFF4F7F9),
+      backgroundColor: AppColors.background,
       body: Column(
         children: [
           HomeHeader(),

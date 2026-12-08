@@ -1,3 +1,4 @@
+import 'package:doc_diff_app/core/utils/app_colors.dart';
 import 'package:doc_diff_app/features/comparison/presentation/widgets/pdf_upload_area.dart';
 import 'package:flutter/material.dart';
 
@@ -25,7 +26,7 @@ class CustomUploadCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(26),
-        border: Border.all(color: Color(0XFFDDE2E6)),
+        border: Border.all(color: AppColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,12 +39,12 @@ class CustomUploadCard extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30),
-                  color: Color(0XFFE6F0F8),
+                  color: AppColors.badgeBackground,
                 ),
                 child: Text(
                   badge,
                   style: TextStyle(
-                    color: Color(0XFF003053),
+                    color: AppColors.badgeText,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                   ),
@@ -54,7 +55,7 @@ class CustomUploadCard extends StatelessWidget {
               Text(
                 title,
                 style: TextStyle(
-                  color: Color(0XFF101C28),
+                  color: AppColors.textPrimary,
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
                 ),

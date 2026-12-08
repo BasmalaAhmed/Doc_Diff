@@ -1,3 +1,4 @@
+import 'package:doc_diff_app/core/utils/app_colors.dart';
 import 'package:doc_diff_app/core/utils/logo_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -9,8 +10,8 @@ class HomeHeader extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 14),
       decoration: const BoxDecoration(
-        color: Color(0XFFFDFEFE),
-        border: Border(bottom: BorderSide(color: Color(0XFFDDE2E6))),
+        color: AppColors.headerBackground,
+        border: Border(bottom: BorderSide(color: AppColors.border)),
       ),
       child: const Row(
         children: [
@@ -19,7 +20,7 @@ class HomeHeader extends StatelessWidget {
           Text(
             'DocDiff',
             style: TextStyle(
-              color: Color(0XFF000C19),
+              color: AppColors.headerTitle,
               fontWeight: FontWeight.bold,
               fontSize: 18,
             ),

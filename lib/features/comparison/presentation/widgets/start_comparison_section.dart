@@ -1,3 +1,4 @@
+import 'package:doc_diff_app/core/utils/app_colors.dart';
 import 'package:doc_diff_app/features/comparison/presentation/widgets/start_comparison_button.dart';
 import 'package:flutter/material.dart';
 
@@ -12,23 +13,16 @@ class StartComparisonSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
     return Column(
       children: [
-        StartComparisonButton(
-          canCompare: canCompare,
-          onStart: onStart,
-        ),
+        StartComparisonButton(canCompare: canCompare, onStart: onStart),
         const SizedBox(height: 12),
         Text(
           canCompare
               ? 'Ready to compare'
               : 'Select both files to start comparing',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14,
-                color: Color(0XFF60646F)
-              ),
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
         ),
       ],
     );

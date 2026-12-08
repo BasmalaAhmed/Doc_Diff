@@ -88,59 +88,59 @@ class _PdfUploadAreaState extends State<PdfUploadArea> {
       );
     }
 
-    return GestureDetector(
+    return InkWell(
       onTap: widget.onChoose,
-      child: MouseRegion(
-        onEnter: (_) => setState(() => isHovered = true),
-        onExit: (_) => setState(() => isHovered = false),
-        cursor: SystemMouseCursors.click,
-        child: DottedBorder(
-          options: RoundedRectDottedBorderOptions(
-            color: isHovered ? AppColors.primary : AppColors.border,
-            strokeWidth: isHovered ? 2 : 1.5,
-            dashPattern: [3, 3],
-            radius: const Radius.circular(9),
-          ),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
-            width: double.infinity,
-            height: 222,
-            color: isHovered ? AppColors.primaryHover : Colors.white,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  padding: EdgeInsets.all(16),
-                  decoration: ShapeDecoration(
-                    shape: CircleBorder(),
-                    color: AppColors.primaryLight,
-                  ),
-                  child: FaIcon(
-                    FontAwesomeIcons.upload,
-                    color: AppColors.primary,
-                    size: 20,
-                  ),
+      onHover: (value) => setState(() => isHovered = value),
+      mouseCursor: SystemMouseCursors.click,
+      borderRadius: BorderRadius.circular(9),
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      child: DottedBorder(
+        options: RoundedRectDottedBorderOptions(
+          color: isHovered ? AppColors.primary : AppColors.border,
+          strokeWidth: isHovered ? 2 : 1.5,
+          dashPattern: [3, 3],
+          radius: const Radius.circular(9),
+        ),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          width: double.infinity,
+          height: 222,
+          color: isHovered ? AppColors.primaryHover : Colors.white,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: EdgeInsets.all(16),
+                decoration: ShapeDecoration(
+                  shape: CircleBorder(),
+                  color: AppColors.primaryLight,
                 ),
-                SizedBox(height: 12),
-                Text(
-                  'Choose PDF file',
-                  style: TextStyle(
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.w500,
-                    fontSize: 16,
-                  ),
+                child: FaIcon(
+                  FontAwesomeIcons.upload,
+                  color: AppColors.primary,
+                  size: 20,
                 ),
-                SizedBox(height: 12),
-                Text(
-                  'PDF only · Up to 50 MB',
-                  style: TextStyle(
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w400,
-                    fontSize: 12,
-                  ),
+              ),
+              SizedBox(height: 12),
+              Text(
+                'Choose PDF file',
+                style: TextStyle(
+                  color: AppColors.primary,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 16,
                 ),
-              ],
-            ),
+              ),
+              SizedBox(height: 12),
+              Text(
+                'PDF only · Up to 50 MB',
+                style: TextStyle(
+                  color: AppColors.textSecondary,
+                  fontWeight: FontWeight.w400,
+                  fontSize: 12,
+                ),
+              ),
+            ],
           ),
         ),
       ),

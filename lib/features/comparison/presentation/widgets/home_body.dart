@@ -1,9 +1,12 @@
 import 'package:doc_diff_app/core/utils/app_colors.dart';
 import 'package:doc_diff_app/core/utils/breakpoints.dart';
+import 'package:doc_diff_app/features/comparison/presentation/manager/files_cubit/files_cubit.dart';
+import 'package:doc_diff_app/features/comparison/presentation/manager/files_cubit/files_state.dart';
 import 'package:doc_diff_app/features/comparison/presentation/widgets/start_comparison_section.dart';
 import 'package:doc_diff_app/features/comparison/presentation/widgets/upload_cards.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeBody extends StatefulWidget {
   const HomeBody({super.key});
@@ -65,51 +68,68 @@ class _HomeBodyState extends State<HomeBody> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final isMobile = constraints.maxWidth < Breakpoints.tablet;
-        return Padding(
-          padding: EdgeInsets.symmetric(vertical: 32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'Compare two PDFs visually',
-                style: TextStyle(
-                  fontSize: isMobile ? 24 : 36,
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w700,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: 8),
-              Text(
-                'Choose the original and updated versions to see the differences on every page.',
-                style: TextStyle(
-                  fontSize: isMobile ? 14 : 16,
-                  color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w400,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: 38),
-              UploadCards(
-                originalFile: originalFile,
-                updatedFile: updatedFile,
-                onPickOriginal: () => pickPdf(isOriginal: true),
-                onPickUpdated: () => pickPdf(isOriginal: false),
-                onRemoveOriginal: () => setState(() => originalFile = null),
-                onRemoveUpdated: () => setState(() => updatedFile = null),
-              ),
-              SizedBox(height: 40),
-              StartComparisonSection(
-                canCompare: originalFile != null && updatedFile != null,
-                onStart: () {},
-              ),
-            ],
-          ),
-        );
+    final cubit = context.read<FilesCubit>();
+    return BlocListener<FilesCubit, FilesState>(
+      listenWhen: (_, current) => current.message != null,
+      listener: (context, state) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(state.message!)));
       },
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isMobile = constraints.maxWidth < Breakpoints.tablet;
+          return Padding(
+            padding: EdgeInsets.symmetric(vertical: 32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Compare two PDFs visually',
+                  style: TextStyle(
+                    fontSize: isMobile ? 24 : 36,
+                    color: AppColors.textPrimary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Choose the original and updated versions to see the differences on every page.',
+                  style: TextStyle(
+                    fontSize: isMobile ? 14 : 16,
+                    color: AppColors.textSecondary,
+                    fontWeight: FontWeight.w400,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 38),
+                BlocBuilder<FilesCubit, FilesState>(
+                  builder: (context, state) {
+                    return Column(
+                      children: [
+                        UploadCards(
+                          originalFile: state.originalFile,
+                          updatedFile: state.updatedFile,
+                          onPickOriginal: () => cubit.pickPdf(isOriginal: true),
+                          onPickUpdated: () => cubit.pickPdf(isOriginal: false),
+                          onRemoveOriginal: cubit.removeOriginal,
+                          onRemoveUpdated: cubit.removeUpdated,
+                        ),
+                        const SizedBox(height: 40),
+                        StartComparisonSection(
+                          canCompare: state.canCompare,
+                          onStart: () {},
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }

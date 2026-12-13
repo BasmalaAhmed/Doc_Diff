@@ -2,6 +2,7 @@ import 'package:doc_diff_app/core/utils/app_colors.dart';
 import 'package:doc_diff_app/core/utils/breakpoints.dart';
 import 'package:doc_diff_app/features/comparison/presentation/manager/files_cubit/files_cubit.dart';
 import 'package:doc_diff_app/features/comparison/presentation/manager/files_cubit/files_state.dart';
+import 'package:doc_diff_app/features/comparison/presentation/views/result_view.dart';
 import 'package:doc_diff_app/features/comparison/presentation/widgets/start_comparison_section.dart';
 import 'package:doc_diff_app/features/comparison/presentation/widgets/upload_cards.dart';
 import 'package:file_picker/file_picker.dart';
@@ -119,7 +120,16 @@ class _HomeBodyState extends State<HomeBody> {
                         const SizedBox(height: 40),
                         StartComparisonSection(
                           canCompare: state.canCompare,
-                          onStart: () {},
+                          onStart: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => ResultView(
+                                  originalPath: state.originalFile!.path!,
+                                  updatedPath: state.updatedFile!.path!,
+                                ),
+                              ),
+                            );
+                          },
                         ),
                       ],
                     );

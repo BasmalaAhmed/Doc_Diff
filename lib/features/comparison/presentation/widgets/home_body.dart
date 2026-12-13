@@ -111,7 +111,9 @@ class _HomeBodyState extends State<HomeBody> {
                       children: [
                         UploadCards(
                           originalFile: state.originalFile,
+                          originalSize: state.originalSize,
                           updatedFile: state.updatedFile,
+                          updatedSize: state.updatedSize,
                           onPickOriginal: () => cubit.pickPdf(isOriginal: true),
                           onPickUpdated: () => cubit.pickPdf(isOriginal: false),
                           onRemoveOriginal: cubit.removeOriginal,

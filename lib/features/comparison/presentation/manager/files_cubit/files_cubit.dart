@@ -23,8 +23,23 @@ class FilesCubit extends Cubit<FilesState> {
         return;
       }
 
-      final otherFile = isOriginal ? state.updatedFile : state.originalFile;
-      if (otherFile != null && _isSameFile(file, sizeInBytes, otherFile)) {
+      final isDuplicate = isOriginal
+          ? state.updatedFile != null &&
+                _isSameFile(
+                  file,
+                  sizeInBytes,
+                  state.updatedFile!,
+                  state.updatedSize,
+                )
+          : state.originalFile != null &&
+                _isSameFile(
+                  file,
+                  sizeInBytes,
+                  state.originalFile!,
+                  state.originalSize,
+                );
+
+      if (isDuplicate) {
         _emitMessage('This file is already selected in the other slot.');
         return;
       }
@@ -32,7 +47,9 @@ class FilesCubit extends Cubit<FilesState> {
       emit(
         FilesState(
           originalFile: isOriginal ? file : state.originalFile,
+          originalSize: isOriginal ? sizeInBytes : state.originalSize,
           updatedFile: isOriginal ? state.updatedFile : file,
+          updatedSize: isOriginal ? state.updatedSize : sizeInBytes,
         ),
       );
     } catch (_) {
@@ -41,22 +58,31 @@ class FilesCubit extends Cubit<FilesState> {
     }
   }
 
-  void removeOriginal() => emit(FilesState(updatedFile: state.updatedFile));
+  void removeOriginal() => emit(
+    FilesState(updatedFile: state.updatedFile, updatedSize: state.updatedSize),
+  );
 
-  void removeUpdated() => emit(FilesState(originalFile: state.originalFile));
+  void removeUpdated() => emit(
+    FilesState(
+      originalFile: state.originalFile,
+      originalSize: state.originalSize,
+    ),
+  );
 
   void _emitMessage(String message) {
     emit(
       FilesState(
         originalFile: state.originalFile,
+        originalSize: state.originalSize,
         updatedFile: state.updatedFile,
+        updatedSize: state.updatedSize,
         message: message,
       ),
     );
   }
 
-  bool _isSameFile(PlatformFile a, int aSize, PlatformFile b) {
-    final bSize = b.lengthSync();
-    return a.name == b.name && bSize != null && aSize == bSize;
+  bool _isSameFile(PlatformFile a, int aSize, PlatformFile b, int? bSize) {
+    if (a.path != null && a.path == b.path) return true;
+    return a.name == b.name && aSize == bSize;
   }
 }

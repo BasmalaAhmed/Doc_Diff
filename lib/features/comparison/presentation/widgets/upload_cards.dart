@@ -7,7 +7,9 @@ class UploadCards extends StatelessWidget {
   const UploadCards({
     super.key,
     required this.originalFile,
+    required this.originalSize,
     required this.updatedFile,
+    required this.updatedSize,
     required this.onPickOriginal,
     required this.onPickUpdated,
     required this.onRemoveOriginal,
@@ -15,11 +17,11 @@ class UploadCards extends StatelessWidget {
   });
 
   final PlatformFile? originalFile, updatedFile;
+  final int? originalSize, updatedSize;
   final VoidCallback onPickOriginal, onPickUpdated;
   final VoidCallback onRemoveOriginal, onRemoveUpdated;
 
-  String _formatFileSize(PlatformFile? file) {
-    final bytes = file?.lengthSync();
+  String _formatFileSize(int? bytes) {
     if (bytes == null) return '';
     final mb = bytes / (1024 * 1024);
     return '${mb.toStringAsFixed(1)} MB';
@@ -36,7 +38,7 @@ class UploadCards extends StatelessWidget {
             badge: 'A',
             title: 'Original file',
             fileName: originalFile?.name,
-            fileSize: _formatFileSize(originalFile),
+            fileSize: _formatFileSize(originalSize),
             onChoose: onPickOriginal,
             onRemove: onRemoveOriginal,
           ),
@@ -44,7 +46,7 @@ class UploadCards extends StatelessWidget {
             badge: 'B',
             title: 'Updated file',
             fileName: updatedFile?.name,
-            fileSize: _formatFileSize(updatedFile),
+            fileSize: _formatFileSize(updatedSize),
             onChoose: onPickUpdated,
             onRemove: onRemoveUpdated,
           ),
